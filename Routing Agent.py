@@ -91,7 +91,6 @@ class HybridRouterAgent:
         category = task.get("category")
         prompt = task.get("prompt", "")
         
-        # Category 3 (Sentiment): ১০০% সেফ এবং প্রম্পটের মিক্সড লজিক ফুল ম্যাচ করে, তাই লোকাল থাকবে।
         if category == 3 or "sentiment" in prompt.lower() or "classify" in prompt.lower():
             res = self.local_sentiment_analysis(prompt)
             if "Trigger API" in res:
